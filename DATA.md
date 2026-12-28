@@ -1,5 +1,7 @@
 # Supplementary Data 1
 
+**Monocyte-enriched ACSL1 expression tracks a shared myeloid inflammatory program in human carotid plaques**
+
 These CSV files contain numerical summaries calculated for this study. A unit code refers to a paired plaque RNA record. A record does not establish a unique donor. Blank estimates indicate insufficient observations. Zeros are numerical measurements. The two populations are mono (monocytes) and macro or mac (macrophages).
 
 ## Paired comparisons

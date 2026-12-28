@@ -1,5 +1,7 @@
 # Cell-level methods
 
+**Monocyte-enriched ACSL1 expression tracks a shared myeloid inflammatory program in human carotid plaques**
+
 The optional Python module cell_methods.py implements numerical steps for investigators with independently obtained inputs. It requires NumPy, SciPy and scikit-learn. Data access, feature harmonization, filtering, original annotations and preparation of adjustment scores precede these functions. Use the input specifications and supplementary methods M4–M6 and M14–M16 together. The module is not an automatic download or raw-read workflow.
 
 ## Cross-study label transfer
