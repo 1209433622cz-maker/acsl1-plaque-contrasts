@@ -1,16 +1,28 @@
 # Supplementary Data 1
 
-**ACSL1 plaque contrasts · Version 1.0.0**
+These CSV files contain numerical summaries calculated for this study. A unit code refers to a paired plaque RNA record. A record does not establish a unique donor. Blank estimates indicate insufficient observations. Zeros are numerical measurements. The two populations are mono (monocytes) and macro or mac (macrophages).
 
-These three tables contain study-derived numerical summaries. A row represents a paired plaque RNA unit or a whole label set. Unit codes follow Table S2 and can be linked to the paper. They are not anonymous participant identifiers. No personal covariates, accession crosswalk, barcodes, cell-level measurements, annotation files or individual transition counts are supplied.
+## Paired comparisons
 
-## Files
+* paired.csv gives cell counts, captured ACSL1 molecules (target) and all captured RNA molecules (total) by population in 33 records. Eligibility required at least 30 cells per population.
+* fixed.csv gives differences in log2(CPM + 1) under the source and marker labels and under each one-direction reassignment in 27 records. CPM means counts per million RNA molecules.
+* pooled.csv gives counts after pooling the same 28,600 cells under each of the two assignments. Never add the cell counts across assignments.
 
-**paired.csv** contains 33 eligible units. The study column groups the two Bashore series together. The prefixes mono and mac refer to monocytes and macrophages. The suffix cells gives cell counts, target gives the sum of captured ACSL1 unique molecular identifiers (UMIs) and total gives the sum of all captured RNA UMIs for that population. Each population in the released comparison has at least 38 cells. The eligibility threshold was 30.
+## Classification
 
-**fixed.csv** contains four calculated contrasts for each of 27 units. Each value is monocyte minus macrophage log2(CPM + 1), where CPM is counts per million RNA UMIs. The source_delta and marker_delta columns refer to the two complete assignments of the same cells. The mac_to_mono_only and mono_to_mac_only columns start from the source assignment and apply one direction of reassignment. The marker rule excludes ACSL1. A unit outside this subset has no row. Absence does not mean zero.
+* transfer.csv gives paired differences in 33 records before and after cross-study transfer. A blank indicates a failed minimum cell count.
+* marker_detection.csv gives pooled numbers of cells and detection fractions for eight withheld markers by joint label. Mo and Ma denote monocytes and macrophages.
+* shared.csv gives population CPM and fractional RNA weights for each record under source, marker and transferred labels. Weights sum to one within assignment and population. Renormalize the retained weights when omitting a record or study.
 
-**pooled.csv** contains a single row per label set. The two rows summarize the same 28,600 cells across all 27 units. Count columns follow paired.csv. Do not sum the cell counts across rows. Total target and total RNA counts are conserved across assignments. Only the population split changes.
+## Correlations
+
+* family.csv gives study means of the target and comparator partial correlations on exactly the records eligible for both genes. Positive counts refer to target minus comparator above zero. Each population contributes four comparisons, including ACSL6 when detection is sparse.
+* mediators.csv gives the study means of correlations with individual genes, programs and omission scores. The plus_I143 indicator denotes additional adjustment for the inflammatory score. The twelve study-level tests cover PLA2G4A, prostaglandins (PG) and leukotrienes (LT) in two populations under each model. The other rows are descriptive.
+* matched.csv gives 999 matched-set mean correlations for each of 32 study, population, program and adjustment combinations. No control gene lists are included.
+* contributions.csv gives mean contributions by population, study and component on the original correlation scale. Named components correspond to labels in Figure 5. Other components use consistent codes across studies. Module 0 indicates insufficient coverage for clustering. All components enter the ranking and the denominator.
+* scores.csv gives study means of the full inflammatory correlation and its cell-level refit after removing the leading 15 genes chosen outside that study. The latter requires a new variance denominator.
+
+Two-sided sign flips use all 16 sign patterns of four study means. Benjamini–Hochberg adjustment uses separate families of 8, 12 and 32. Missing study tests count as one for adjustment and are reported as null in JSON. These summaries reproduce numerical comparisons without distributing cell barcodes, expression matrices, individual cell labels or curated gene sets.
 
 ## Data sources
 
@@ -23,6 +35,6 @@ The following studies provided the public measurements. The links point to the o
 
 Cell labels for the first three studies used the [integrated atlas of Traeuble et al.](https://doi.org/10.1038/s41467-025-63202-x), [CELLxGENE Plaque Atlas](https://cellxgene.cziscience.com/collections/db70986c-7d91-49fe-a399-a4730be394ac), dataset version ad9f52c0-054b-4dc5-944c-46c376a544cf. The fourth study used the original annotations.
 
-## Scope of release
+## Conditions of use
 
 These calculated summaries are provided for public verification of the aggregate analyses in the accompanying study. Please credit the study and the original sources. The MIT software license does not cover these tables. No license to upstream files is granted here. Obtain those files directly from their providers and follow the [GEO notice](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) and [CELLxGENE terms](https://cellxgene.cziscience.com/tos). Do not attempt participant identification.
