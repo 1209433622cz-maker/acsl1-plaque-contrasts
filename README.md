@@ -1,10 +1,10 @@
-# Monocyte-enriched ACSL1 expression tracks a shared myeloid inflammatory program in human carotid plaques
+# The fatty acid activation gene ACSL1 is enriched in monocytes and tracks myeloid inflammation in human carotid plaques
 
-This repository accompanies the study of monocytes and macrophages in human carotid plaques. The paired analysis compares the fraction of captured RNA assigned to ACSL1 with the number of ACSL1 molecules captured from each population. The inflammatory analysis measures within-population associations. Each unit represents one plaque RNA record. A donor may have contributed more than one record.
+This repository accompanies the analysis of monocytes and macrophages in human carotid plaques. The study measures transcript abundance. Fatty acid activation describes the function of the encoded enzyme. The paired analysis compares the fraction of captured RNA assigned to ACSL1 with the number of ACSL1 molecules captured from each population. The inflammatory analysis measures within-population associations. Each unit represents one plaque RNA record. A donor may have contributed more than one record.
 
 ## Reproduce the reported comparisons
 
-Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/v1.1.1) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run both commands with Python 3.10 or later. Both scripts use the standard library and work offline. Run in a fresh folder so the output names are available.
+Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/v1.1.2) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run both commands with Python 3.10 or later. Both scripts use the standard library and work offline. Run in a fresh folder so the output names are available.
 
     python -I -S reproduce.py . --out paired.json
     python -I -S extended.py . --out comparisons.json
@@ -18,9 +18,9 @@ Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-co
 
 ## Measurement and scope
 
-For the common adjustment in the ACSL family comparison, the correlation with the inflammatory score is positive in both cell populations in all 33 source-labeled records. The gene contribution analysis uses population-specific adjustments. Its coefficients and the matched gene-set analyses have different definitions. The study-level tests use four studies, not 33 independent donors.
+For the common adjustment in the ACSL family comparison, the correlation with the inflammatory score is positive in both cell populations in all 33 source-labeled records. The gene contribution analysis uses population-specific adjustments. The matched gene-set analysis uses its own eligibility criteria. The study-level tests use four studies, not 33 independent donors.
 
-The transfer analysis uses the same four studies. It tests sensitivity to classification. The family comparisons describe associations with a transcript score. They do not estimate lipid flux or the effects of exposure. Three studies train each gene ranking and a fourth evaluates it. Overlap of training studies limits independence across folds.
+The transfer analysis uses the same four studies. It tests sensitivity to classification. The family comparisons describe associations with a transcript score. The plaque studies measured neither individual PFAS exposure nor lipid flux. The public scripts cover the paired and inflammatory analyses described above. For culture contrasts and design information, see the original data sources and the supplementary methods. Three studies train each gene ranking and a fourth evaluates it. Overlap of training studies limits independence across folds.
 
 [Data definitions and original studies](DATA.md) describe the aggregates and their sources. [Cell-level methods](METHODS.md) describes the optional numerical functions in cell_methods.py. The two offline commands start from summary measurements. They do not download or reconstruct individual cells.
 
