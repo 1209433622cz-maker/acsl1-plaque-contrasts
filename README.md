@@ -4,7 +4,7 @@ This repository accompanies the analysis of monocytes and macrophages in human c
 
 ## Reproduce the reported comparisons
 
-Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/v1.2.0) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
+Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/v1.3.0) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
 
     python -I -S reproduce.py . --out paired.json
     python -I -S extended.py . --out comparisons.json
@@ -18,12 +18,23 @@ Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-co
 
     python -I -S reproduce.py --s2-text S2.txt --out primary.json
 
+## Compare inflammation and lipid response in the same cells
+
+For Figure 5A–B, Figure S19C and Table S15, use the separate Supplementary Code 2 archive or the competition folder in this repository. Extract Code 2 in its own directory. It includes its own README, three scripts, a dependency file and two study-level tables. Do not merge it with the other ZIP files. The following commands assume a fresh virtual environment with Python 3.13. Run them inside that directory.
+
+    python -m pip install -r requirements.txt
+    python check.py
+
+The offline check recomputes the difference between the I143 and L60 partial rank correlations, study weighting, study omissions, exact two-sided study sign flips and both multiple-testing adjustments. The reference output is 204 numerical checks. Positive differences favor a more positive correlation with I143. Mean differences across four studies were +0.11166 for monocytes and +0.08952 for macrophages. Both exact P values were 0.125. This exploratory comparison uses the 33 paired RNA records from Figure 3.
+
+The [input specification](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/tree/v1.3.0/competition) describes the separate count workflow. It starts from independently obtained and aligned matrices, source labels, program definitions and weights. These inputs are not bundled. The study-level files cannot reconstruct record-level measurements or estimate within-study intervals from scratch.
+
 ## Measurement and scope
 
-For the common adjustment in the ACSL family comparison, the correlation with the inflammatory score is positive in both cell populations in all 33 source-labeled records. The gene contribution analysis uses population-specific adjustments. The matched gene-set analysis uses its own eligibility criteria. The study-level tests use four studies, not 33 independent donors.
+For the common adjustment in the ACSL family comparison, the correlation with the inflammatory score is positive in both cell populations in all 33 source-labeled records. The gene contribution analysis uses population-specific adjustments. The matched gene-set analysis uses its own eligibility criteria. The study-level tests use four studies. The number of distinct donors underlying the 33 records remains unresolved.
 
 The transfer analysis uses the same four studies. It tests sensitivity to classification. The family comparisons describe associations with a transcript score. The plaque studies measured neither individual PFAS exposure nor lipid flux. The scripts start from calculated summaries. The optional source_methods.py supports atlas, culture and screen checks from locally prepared inputs. For culture contrasts and design information, see the original data sources and the supplementary methods. Three studies train each gene ranking and a fourth evaluates it. Overlap of training studies limits independence across folds.
 
 [Data definitions and original studies](DATA.md) describe the aggregates and their sources. [Cell-level methods](METHODS.md) describes the optional numerical functions in cell_methods.py. The three offline commands start from summary measurements. They do not download or reconstruct individual cells.
 
-For a reproducible citation, use the release link above and include the archive checksums. The MIT license applies to the five Python files. Please credit the originating studies when using results. Source repositories retain their own terms.
+For a reproducible citation, use the release link above and include the archive checksums. The MIT license covers the five Python scripts in Code 1 and the three in Code 2. It does not license third-party data or gene sets. Please credit the originating studies when using results. Source repositories retain their own terms.
