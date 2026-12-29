@@ -1,12 +1,12 @@
 # Cell-level methods
 
-**ACSL1 accounts for a larger share of monocyte than macrophage RNA and tracks inflammation in human carotid plaques**
+**The fatty acid activation gene ACSL1 tracks inflammation in human carotid plaque monocytes and macrophages**
 
 The optional Python module cell_methods.py implements numerical steps for investigators with independently obtained inputs. It requires NumPy, SciPy and scikit-learn. Data access, feature harmonization, filtering, original annotations and preparation of adjustment scores precede these functions. Use the input specifications and supplementary methods M4–M6 and M14–M16 together. The module is not an automatic download or raw-read workflow.
 
 ## Cross-study label transfer
 
-For each record, supply a study code, a Boolean source monocyte label and a sparse cell-by-gene count matrix. Use a common column order. Start with source-labeled monocytes and macrophages. Remove ACSL family genes, the 143 inflammatory genes, lipid mediators, adjustment genes, prespecified programs, lineage markers, earlier classifier predictors, technical exclusions, and gene symbols starting with MT-, RPL or RPS before computing classifier depth. The analysis used 17,145 eligible features.
+For each record, supply a study code, a Boolean source monocyte label and a sparse cell-by-gene count matrix. Use a common column order. Start with source-labeled monocytes and macrophages. Remove ACSL family genes, the 143 inflammatory genes, lipid mediators, adjustment genes, prespecified programs, lineage markers, predictors used in the initial cell classifier, technical exclusions, and gene symbols starting with MT-, RPL or RPS before computing classifier depth. The analysis used 17,145 eligible features.
 
 Call transfer(records, held_studies) once with Barcia Durán as the held study and once with the other three studies held together. Training assigns equal weight to studies, records per study and classes per record. Keep the 200 largest absolute between-class differences with balanced detection at least 2%. The training means and standard deviations with a 0.25 floor define the transformation in both groups. A logistic model uses C = 0.01, L2 regularization, the lbfgs solver and a threshold of 0.5. Source labels for held studies are not used in fitting.
 

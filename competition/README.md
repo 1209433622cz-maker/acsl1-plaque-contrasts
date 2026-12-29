@@ -1,4 +1,4 @@
-# ACSL1 accounts for a larger share of monocyte than macrophage RNA and tracks inflammation in human carotid plaques
+# The fatty acid activation gene ACSL1 tracks inflammation in human carotid plaque monocytes and macrophages
 
 ## Supplementary Code 2
 

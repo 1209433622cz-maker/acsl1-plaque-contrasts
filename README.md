@@ -1,10 +1,10 @@
-# ACSL1 accounts for a larger share of monocyte than macrophage RNA and tracks inflammation in human carotid plaques
+# The fatty acid activation gene ACSL1 tracks inflammation in human carotid plaque monocytes and macrophages
 
 This repository accompanies the analysis of monocytes and macrophages in human carotid plaques. The study measures transcript abundance. Fatty acid activation describes the function of the encoded enzyme. The paired analysis compares the fraction of captured RNA assigned to ACSL1 with the number of ACSL1 molecules captured from each population. The inflammatory analysis measures within-population associations. Each unit represents one plaque RNA record. A donor may have contributed more than one record.
 
 ## Reproduce the reported comparisons
 
-Use the [archived release](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/v1.3.0) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
+Use the [code and data](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/myeloid-inflammation) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
 
     python -I -S reproduce.py . --out paired.json
     python -I -S extended.py . --out comparisons.json
@@ -27,7 +27,11 @@ For Figure 5A–B, Figure S19C and Table S15, use the separate Supplementary Cod
 
 The offline check recomputes the difference between the I143 and L60 partial rank correlations, study weighting, study omissions, exact two-sided study sign flips and both multiple-testing adjustments. The reference output is 204 numerical checks. Positive differences favor a more positive correlation with I143. Mean differences across four studies were +0.11166 for monocytes and +0.08952 for macrophages. Both exact P values were 0.125. This exploratory comparison uses the 33 paired RNA records from Figure 3.
 
-The [input specification](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/tree/v1.3.0/competition) describes the separate count workflow. It starts from independently obtained and aligned matrices, source labels, program definitions and weights. These inputs are not bundled. The study-level files cannot reconstruct record-level measurements or estimate within-study intervals from scratch.
+The [input specification](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/tree/myeloid-inflammation/competition) describes the separate count workflow. It starts from independently obtained and aligned matrices, source labels, program definitions and weights. These inputs are not bundled. The study-level files cannot reconstruct record-level measurements or estimate within-study intervals from scratch.
+
+## Read the paired plaque results
+
+The comparison uses 33 paired RNA records from four studies. Macrophages yielded more ACSL1 counts in 24 records. In 22 of those 24, the fraction of captured RNA attributable to ACSL1 was higher in monocytes. Figure 3 distinguishes total counts, mean counts per cell and transcript fractions. The color matrix in the graphical abstract uses those same comparisons. Its mean partial correlations give each study equal weight. The four-study contrasts are exploratory.
 
 ## Measurement and scope
 

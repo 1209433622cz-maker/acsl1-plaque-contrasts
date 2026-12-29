@@ -1,6 +1,6 @@
 # Supplementary Data 1
 
-**ACSL1 accounts for a larger share of monocyte than macrophage RNA and tracks inflammation in human carotid plaques**
+**The fatty acid activation gene ACSL1 tracks inflammation in human carotid plaque monocytes and macrophages**
 
 These CSV files contain numerical summaries calculated for this study. A unit code refers to a paired plaque RNA record. A record does not establish a unique donor. Blank estimates indicate insufficient observations. Zeros are numerical measurements. The two populations are mono (monocytes) and macro or mac (macrophages).
 
