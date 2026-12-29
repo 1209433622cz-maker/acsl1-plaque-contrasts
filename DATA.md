@@ -1,6 +1,6 @@
 # Supplementary Data 1
 
-**The fatty acid activation gene ACSL1 is enriched in monocytes and tracks myeloid inflammation in human carotid plaques**
+**ACSL1 accounts for a larger share of monocyte than macrophage RNA and tracks inflammation in human carotid plaques**
 
 These CSV files contain numerical summaries calculated for this study. A unit code refers to a paired plaque RNA record. A record does not establish a unique donor. Blank estimates indicate insufficient observations. Zeros are numerical measurements. The two populations are mono (monocytes) and macro or mac (macrophages).
 
@@ -40,3 +40,10 @@ Cell labels for the first three studies used the [integrated atlas of Traeuble e
 ## Conditions of use
 
 These calculated summaries are provided for public verification of the aggregate analyses in the accompanying study. Please credit the study and the original sources. The MIT software license does not cover these tables. No license to upstream files is granted here. Obtain those files directly from their providers and follow the [GEO notice](https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html) and [CELLxGENE terms](https://cellxgene.cziscience.com/tos). Do not attempt participant identification.
+
+## Candidate rules and myeloid coverage
+
+* candidates.csv has one row per uniquely mapped gene meeting BH q < 0.05 in the 48 h nominal EC5 comparison of 8:2 Cl-PFESA with vehicle. Sign denotes the culture direction. Artery 1 and 2 are our regional models in Pauli and GSE43292. P is the nominal model P value (blank if unavailable). The agree and bh flags require shared direction with culture and transcriptome-wide q < 0.05, respectively. Missing measurements pass neither criterion. More counts the other five EC5/EC10 contrasts with concordant significant responses. Screen records our BH decision (hit, other or missing). It contains no original screen scores, P values or screen table.
+* myeloid.csv summarizes 24 populations from eight records with at least 30 cells in each group (N neutrophils, Mo monocytes, M macrophages). Cells, target, total and detected give population size, ACSL1 UMIs, all RNA UMIs and cells with any ACSL1. Depth_n and depth_detected restrict those cell counts to at least 500 UMIs. Expected_detection and expected_count are mean hypergeometric detection probability and mean expected target count at 500 UMIs. These expectations do not require random draws. The eight records are part of paired.csv. The 18 other shared-atlas records fall below the neutrophil threshold. The seven Barcia Durán records have no shared atlas label for this comparison.
+
+Source links and attribution for derived model summaries include [GSE313992](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE313992), [N. D’Alessandro et al., exposure metadata](https://doi.org/10.5281/zenodo.17985510), [Technical University of Munich, Helmholtz Center Munich, F. Peymani and H. Prokisch, raw bulk counts](https://doi.org/10.5281/zenodo.17454209), [GSE43292](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE43292) and [Haney et al., Supplementary Table 3](https://doi.org/10.1038/s41586-024-07185-7). The two Zenodo sources are credited under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We fitted differential models and classified results. Obtain all original matrices, cell identifiers, screen files, coordinates and third-party annotations from their providers.
