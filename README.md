@@ -4,15 +4,15 @@ This repository accompanies the analysis of monocytes and macrophages in human c
 
 ## Reproduce the reported comparisons
 
-Use the [code and data](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/myeloid-inflammation) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
+Use the [code and data](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/releases/tag/plaque-regions) or the journal attachments. Extract Supplementary Code 1 and Supplementary Data 1 together. From that directory run all three commands with Python 3.10 or later. All three commands use the standard library and work offline. Run in a fresh folder so the output names are available.
 
     python -I -S reproduce.py . --out paired.json
     python -I -S extended.py . --out comparisons.json
     python -I -S context.py . --out context.json
 
 * **Figure 3 and Tables S2–S3.** The first command calculates log2(1 + 1,000,000 × ACSL1 UMIs / RNA UMIs) in each population. A positive difference favors monocytes. It reports record and study estimates, exact tests, count concordance, marker reassignments and pooling effects.
-* **Figure 3F, Figure S13 and Table S8.** The second command checks the effect of changing labels on the same cells. Compare the mean paired difference with the contrast after pooling. The study and unit fields give leave-one-out results.
-* **Figure 5C–G, Figure S14 and Tables S9–S11.** The second command compares family members on matched records, evaluates mediator programs, corrects three test families, and selects inflammatory contributors separately for each held-out study. The remaining-score correlations come from cell-level refits and enter the script as study means.
+* **Figure 3, Figure S13 and Table S8.** The second command checks the effect of changing labels on the same cells. Compare the mean paired difference with the contrast after pooling. The study and unit fields give leave-one-out results.
+* **Figure 5, Figure S14 and Tables S9–S11.** The second command compares family members on matched records, evaluates mediator programs, corrects three test families, and selects inflammatory contributors separately for each held-out study. The remaining-score correlations come from cell-level refits and enter the script as study means.
 * **Figures 1 and 2 and Tables S13–S14.** The third command reconstructs sequential and joint arterial rules, Holm correction across 74 candidates, the retrospective screen intersection, neutrophil contrasts, and paired results after omitting the eight records. The arterial rules share data.
 * **Table S2 alone.** Save the table text from the supplement as UTF-8 with its column order intact. Run the command below. This mode needs only the four count columns, record codes and displayed table entries. Cell totals and reassignment results require the CSVs.
 
@@ -27,7 +27,7 @@ For Figure 5A–B, Figure S19C and Table S15, use the separate Supplementary Cod
 
 The offline check recomputes the difference between the I143 and L60 partial rank correlations, study weighting, study omissions, exact two-sided study sign flips and both multiple-testing adjustments. The reference output is 204 numerical checks. Positive differences favor a more positive correlation with I143. Mean differences across four studies were +0.11166 for monocytes and +0.08952 for macrophages. Both exact P values were 0.125. This exploratory comparison uses the 33 paired RNA records from Figure 3.
 
-The [input specification](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/tree/myeloid-inflammation/competition) describes the separate count workflow. It starts from independently obtained and aligned matrices, source labels, program definitions and weights. These inputs are not bundled. The study-level files cannot reconstruct record-level measurements or estimate within-study intervals from scratch.
+The [input specification](https://github.com/1209433622cz-maker/acsl1-plaque-contrasts/tree/plaque-regions/competition) describes the separate count workflow. It starts from independently obtained and aligned matrices, source labels, program definitions and weights. These inputs are not bundled. The study-level files cannot reconstruct record-level measurements or estimate within-study intervals from scratch.
 
 ## Read the paired plaque results
 
@@ -41,4 +41,15 @@ The transfer analysis uses the same four studies. It tests sensitivity to classi
 
 [Data definitions and original studies](DATA.md) describe the aggregates and their sources. [Cell-level methods](METHODS.md) describes the optional numerical functions in cell_methods.py. The three offline commands start from summary measurements. They do not download or reconstruct individual cells.
 
-For a reproducible citation, use the release link above and include the archive checksums. The MIT license covers the five Python scripts in Code 1 and the three in Code 2. It does not license third-party data or gene sets. Please credit the originating studies when using results. Source repositories retain their own terms.
+For a reproducible citation, use the release link above and include the archive checksums. The MIT license covers the independent Python scripts in Code 1 through Code 5. It does not license third-party data or gene sets. Please credit the originating studies when using results. Source repositories retain their own terms.
+
+## Inflammation, cell states and plaque regions
+
+For each additional archive, extract to its own directory, install its requirements in a clean environment and run python check.py there. Read the directory README before attempting source-level runs.
+
+* competition (Code 2) compares inflammatory and signed lipid scores on matched inputs.
+* scores (Code 3) separates induced and repressed arms and checks tissue analyses.
+* sensitivity (Code 4) examines composition, matched scores and state projection.
+* regions (Code 5) checks 100 paired plaque regions and the nine eligible GSE353275 samples. See Figures S24 and S25. Regional protein correlations describe bulk tissue. The lipid-state comparison measures transcript detection after matching. The analysis uses a different dataset from the 33 paired records.
+
+Only independent scripts, documentation and author-calculated summaries are distributed here. Underlying data remain with the source repositories. Each release contains a checksum manifest.
